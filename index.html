@@ -147,7 +147,6 @@ animation:flash 0.4s ease;
 50%{background:rgba(255,255,255,0.12);}
 100%{background:rgba(0,0,0,0.25);}
 }
-
 </style>
 </head>
 
@@ -187,8 +186,20 @@ animation:flash 0.4s ease;
 <p>I didn’t plan this feeling.</p>
 <p>But it never left.</p>
 
-<!-- SHAKESPEARE SECTION -->
+<!-- SHAKESPEARE SECTION (UPDATED) -->
 <div class="section">shakespeare once said</div>
+
+<p>
+When once I loved, I loved as men do dream,<br>
+And waking find the world hath changed its face;<br>
+Yet still she walks within my inward stream,<br>
+Though time and silence claim her outward place.
+</p>
+
+<p>
+For what is loss, if love yet holds its name?<br>
+And what is end, if heart doth not agree?
+</p>
 
 <p>
 As Shakespeare once said, I find myself returning to words that outlive time itself:
@@ -199,7 +210,6 @@ As Shakespeare once said, I find myself returning to words that outlive time its
 That then I scorn to change my state with kings.”
 </p>
 
-<!-- FINAL -->
 <div id="final">And if I say it simply… it’s always you, Gloe.</div>
 
 <div class="heart" onclick="burst()">🖤</div>
@@ -208,18 +218,16 @@ That then I scorn to change my state with kings.”
 
 <script>
 
-// OPEN LETTER
 function openLetter(){
 document.getElementById("env").style.display="none";
 document.getElementById("card").style.display="block";
 observeScroll();
 }
 
-// SCROLL REVEAL
 function observeScroll(){
-const els = document.querySelectorAll("p");
+const els=document.querySelectorAll("p");
 
-const obs = new IntersectionObserver(entries=>{
+const obs=new IntersectionObserver(entries=>{
 entries.forEach(e=>{
 if(e.isIntersecting){
 e.target.classList.add("show");
@@ -232,13 +240,12 @@ setTimeout(()=>document.body.classList.remove("flash"),300);
 
 els.forEach(p=>obs.observe(p));
 
-document.addEventListener("click", ()=>{
-document.body.style.transform = "scale(1.002)";
+document.addEventListener("click",()=>{
+document.body.style.transform="scale(1.002)";
 setTimeout(()=>document.body.style.transform="scale(1)",120);
 });
 }
 
-// HEART BURST
 function burst(){
 for(let i=0;i<35;i++){
 let d=document.createElement("div");
@@ -253,7 +260,6 @@ setTimeout(()=>d.remove(),3000);
 }
 }
 
-// STARFIELD
 const canvas=document.getElementById("stars");
 const ctx=canvas.getContext("2d");
 
