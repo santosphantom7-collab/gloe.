@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{height:100vh;overflow:hidden;background:radial-gradient(circle at top,#060816,#02030a);display:flex;justify-content:center;align-items:center;color:white;}
+canvas{position:fixed;inset:0;z-index:0;}
+.envelope-screen{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#060816,#02030a);z-index:10;}
+.envelope{width:280px;height:170px;background:linear-gradient(145deg,#1f2937,#111827);border-radius:12px;position:relative;cursor:pointer;box-shadow:0 0 80px rgba(0,0,0,0.7);overflow:hidden;transition:.4s;}
+.envelope:hover{transform:scale(1.03);}
+.envelope:before{content:"";position:absolute;top:0;left:0;border-left:140px solid transparent;border-right:140px solid transparent;border-top:95px solid #374151;}
+.envelope-text{position:absolute;bottom:16px;width:100%;text-align:center;font-size:.9rem;opacity:.75;letter-spacing:1px;}
+.card{width:92%;max-width:900px;max-height:92vh;overflow-y:auto;padding:60px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:28px;backdrop-filter:blur(30px);box-shadow:0 0 120px rgba(0,0,0,0.8);text-align:center;display:none;z-index:2;position:relative;}
+h1{font-size:2.8rem;background:linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6,#60a5fa);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 6s linear infinite;margin-bottom:30px;}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:300%}}
+.section{margin-top:30px;font-size:.78rem;letter-spacing:2px;opacity:.6;text-transform:uppercase;}
+p{font-size:1.1rem;line-height:2;margin:18px 0;opacity:0;transform:translateY(10px);animation:fadeUp 1s forwards;text-align:left;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.heart{font-size:3rem;margin-top:30px;cursor:pointer;animation:pulse 1.4s infinite;}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+#final{margin-top:40px;font-size:1.2rem;opacity:0;color:#fbcfe8;transition:2s ease;text-align:center;}
+.glowline{height:1px;background:linear-gradient(90deg,transparent,#fff3,transparent);margin:25px 0;}
+</style>
+</head>
+<body>
 
+<div class="envelope-screen" id="env">
+<div class="envelope" onclick="openLetter()">
+<div class="envelope-text">a letter for someone who changed everything</div>
+</div>
+</div>
+
+<canvas id="stars"></canvas>
+
+<div class="card" id="card">
+
+<h1>Things I Never Say Out Loud</h1>
+
+<div class="section">thoughts</div>
+<p id="t1"></p>
+<p id="t2"></p>
+<p id="t3"></p>
+<p id="t4"></p>
+<p id="t5"></p>
+
+<div class="glowline"></div>
+<div class="section">things I almost said</div>
+<p id="n1"></p>
+<p id="n2"></p>
+
+<div class="glowline"></div>
+<div class="section">poems I never sent</div>
+<p id="p1"></p>
+<p id="p2"></p>
+<p id="p3"></p>
+<p id="p4"></p>
+<p id="p5"></p>
+
+<div class="glowline"></div>
+<div class="section">what I could never say directly</div>
+<p id="e1"></p>
+<p id="e2"></p>
+
+<div id="final"></div>
+<div class="heart" onclick="burst()">🖤</div>
+
+</div>
+
+<script>
+const a=[
+"There are feelings that don’t need permission to exist.",
+"Some people don’t enter loudly—they stay quietly.",
+"I act normal but you interrupt my silence.",
+"You became a habit I never meant to form.",
+"And somehow, it’s you."
+];
+
+const b=[
+"I type your name more than I say it.",
+"I delete messages I wish I sent."
+];
+
+// FIXED POEMS (proper depth, not fragments)
+const c=[
+"I learned your name the way night learns the moon — quietly, completely, without permission.",
+"If I could gather all the thoughts you interrupt, I could build a world where you always stay a little longer.",
+"Some feelings don’t arrive as words, they arrive as weather — and you became my constant season.",
+"I don’t miss you in moments. I miss you in everything that doesn’t involve you, which is most of me.",
+"And even when I try to write something else… it always ends up sounding like you."
+];
+
+const d=[
+"I didn’t plan this feeling.",
+"But it never left."
+];
+
+const final="And if I say it simply… it’s always you, Gloe.";
+
+function type(id,text,s=26){let i=0,e=document.getElementById(id);function t(){if(i<text.length){e.innerHTML+=text[i++];setTimeout(t,s)}}t();}
+
+function openLetter(){document.getElementById('env').style.display='none';document.getElementById('card').style.display='block';start();}
+
+function start(){
+setTimeout(()=>type('t1',a[0]),500);
+setTimeout(()=>type('t2',a[1]),2000);
+setTimeout(()=>type('t3',a[2]),3500);
+setTimeout(()=>type('t4',a[3]),5000);
+setTimeout(()=>type('t5',a[4]),6500);
+
+setTimeout(()=>type('n1',b[0]),8000);
+setTimeout(()=>type('n2',b[1]),9500);
+
+setTimeout(()=>type('p1',c[0]),11000);
+setTimeout(()=>type('p2',c[1]),12500);
+setTimeout(()=>type('p3',c[2]),14000);
+setTimeout(()=>type('p4',c[3]),15500);
+setTimeout(()=>type('p5',c[4]),17000);
+
+setTimeout(()=>type('e1',d[0]),18500);
+setTimeout(()=>type('e2',d[1]),20000);
+
+setTimeout(()=>{
+let f=document.getElementById('final');
+f.innerHTML=final;
+f.style.opacity=1;
+},21500);
+}
+
+function burst(){for(let i=0;i<25;i++){let d=document.createElement('div');d.innerHTML='🖤';d.style.position='fixed';d.style.left=Math.random()*100+'vw';d.style.top='80vh';d.style.fontSize=(10+Math.random()*22)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),3000);}}
+
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let stars=Array(140).fill().map(()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.4}));
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fillStyle="#fff";
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
